@@ -1,0 +1,14 @@
+node_modules/
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/allure-results
+/allure-report/
+/allure-results.zip
+
+# Environment and cache files
+support/datas/env-cache.json
+support/datas/*.json
+support/datas/*.ts
+

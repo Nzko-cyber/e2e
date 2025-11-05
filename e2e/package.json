@@ -1,0 +1,39 @@
+{
+  "name": "e2e",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "test:e2e": "yarn test:e2e:smoke  && yarn test:e2e:regression ",
+    "test:e2e:smoke": "yarn playwright test _smoke_test/",
+    "test:e2e:regression": "yarn playwright test regression ",
+    "prod:create-env":"ENV=prod yarn tsx support/setup/create-env",
+    "test:e2e:report": "yarn playwright show-report",
+    "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
+    "test:ui": "playwright test --ui",
+    "test:slowmo": "playwright test --headed --slow-mo=500",
+    "test:trace": "playwright test --trace=on",
+    "test:report": "playwright show-report",
+    "show-trace": "playwright show-trace",
+    "test:update-snapshots": "playwright test --update-snapshots",
+    "report:allure:zip": "yarn bestzip allure-results.zip allure-results",
+    "prepare:meta": "node ./add-gitlab-meta-to-allure.js",
+    "report:allure:send": "curl -k -X POST \"https://dev-testops-falcon.datamicron.com/allure-ui/allure-docker-service/send-results?project_id=phoenixwebui\" -F \"results=@allure-results.zip\"",
+    "report:allure:generate": "node allure-reporter.js",
+    "report:allure:open": "start https://dev-testops-falcon.datamicron.com/allure-ui/allure-docker-service-ui/projects/phoenixwebui",
+    "report:allure:send-and-generate": "node ./allure-reporter.js"
+  },
+  "devDependencies": {
+    "@cyborgtests/reporter-playwright-reports-server": "^1.1.0",
+    "@playwright/test": "^1.52.0",
+    "allure-playwright": "^3.2.1",
+    "archiver": "^5.3.2",
+    "rimraf": "^6.0.1",
+    "tsconfig-paths": "^4.2.0",
+    "tsx": "^4.19.4"
+  },
+  "dependencies": {
+    "allure-js-commons": "^3.2.1",
+    "pactum": "^3.7.6"
+  }
+}

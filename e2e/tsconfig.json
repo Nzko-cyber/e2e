@@ -1,0 +1,16 @@
+{
+  "compilerOptions": {
+    "target": "ESNext",
+    "module": "CommonJS",
+    "moduleResolution": "Node",
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "baseUrl": ".",
+    "paths": {
+      "@apps/*": ["tests/apps/*"],
+      "@utils/*": ["utils/*"],
+      "@support/*": ["support/*"]
+    }
+  },
+  "include": ["tests/**/*.ts", "support/**/*.ts", "utils/**/*.ts"]
+}
